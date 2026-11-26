@@ -1,11 +1,39 @@
 /* Général */
 
+:root {
+    --orangePrincipal: #f97316;
+    --orangeFonce: #c2410c;
+    --orangeClair: #fdba74;
+    --orangeTresClair: #ffedd5;
+    --blanc: #ffffff;
+    --blancCasse: #fff7ed;
+    --grisClair: #e7e5e4;
+    --grisFonce: #78716c;
+    --noirDoux: #292524;
+    --brun: #713f12;
+}
+
+
 body {
     padding: 0;
     margin: 0;
+    background-color: var(--blancCasse);
+    color: var(--noirDoux);
+}
+
+.ligneHorizon {
+    border: 0.2em solid var(--noirDoux);
+    width: 100%;
 }
 
 /* Carrousel */
+
+#sousTitre {
+    padding-left: 1.5em;
+    padding-top: 1em;
+    color: var(--noirDoux);
+    text-decoration: underline var(--noirDoux);
+}
 
 .carrouselContainer {
     overflow: hidden;
@@ -47,10 +75,6 @@ body {
     max-width: 700px;
 }
 
-
-
-
-
 .carrouselFleches {
     position: absolute;
     z-index: 5;
@@ -63,11 +87,18 @@ body {
 }
 
 .carrouselFleches button {
+    border-radius: 50%;
     pointer-events: auto;
     padding: 10px 15px;
-    background-color: aquamarine;
+    background-color: var(--orangePrincipal);
+    color: var(--blanc);
     border: none;
     cursor: pointer;
+}
+
+.carrouselFleches button:hover {
+    background-color: var(--orangeFonce);
+    color: var(--blanc);
 }
 
 .carrouselPoints {
@@ -85,9 +116,9 @@ body {
 }
 
 .carrouselPoints .actif {
-    background-color: #761530;
+    background-color: var(--noirDoux);
 }
 
 .carrouselPoints .inactif {
-    background-color: #2596be;
+    background-color: var(--grisFonce);
 }
