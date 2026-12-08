@@ -3,92 +3,86 @@
 const recherche = document.querySelector("#recherche");
 const resultats = document.querySelector("#resultats");
 const message = document.querySelector("#message");
+const boutonPlus = document.querySelector("#afficherPlus");
+
+let minuteur;
+let derniereRecherche = 0;
+let termeActuel = "";
+let pageActuelle = 1;
+let dejaVus = new Set(); // évite les doublons entre deux pages
 
 // fonctions
 
-async function rechercherFilms(terme) {
+function nouvelleRecherche(terme) {
+    derniereRecherche++;
+    termeActuel = terme;
+    pageActuelle = 1;
+    dejaVus = new Set();
+    resultats.innerHTML = "";
+    message.textContent = "";
+    boutonPlus.hidden = true;
+    chargerPage();
+}
+
+async function chargerPage() {
+    const idRecherche = derniereRecherche;
+    boutonPlus.disabled = true;
+
     try {
         const reponse = await fetch(
-            `https://www.omdbapi.com/?apikey=1c190a49&s=${encodeURIComponent(terme)}&type=movie`
+            `https://www.omdbapi.com/?apikey=178d6b2c&s=${encodeURIComponent(termeActuel)}&type=movie&page=${pageActuelle}`
         );
-
         const data = await reponse.json();
 
-        resultats.innerHTML = ""
-        message.textContent = ""
+        if (idRecherche !== derniereRecherche) return;
 
-        if (data.Response ==="False") {
-            message.textContent = `Aucun film trouvé...`;
+        if (data.Response === "False") {
+            if (pageActuelle === 1) {
+                message.textContent = `Aucun film trouvé pour « ${termeActuel} »`;
+            }
+            boutonPlus.hidden = true;
             return;
-        };
+        }
 
-        afficherFilms(data.Search);
+        data.Search.forEach((resultat) => {
+            if (dejaVus.has(resultat.imdbID)) return;
+            dejaVus.add(resultat.imdbID);
+
+            const zone = document.createElement("div");
+            zone.className = "zone";
+            resultats.appendChild(zone); // ajoutée tout de suite : l'ordre est gardé
+            remplirCarte(zone, resultat.Title);
+        });
+
+        // Le bouton disparaît quand toutes les pages ont été chargées
+        const fin = pageActuelle * 10 >= Number(data.totalResults);
+        pageActuelle++;
+        boutonPlus.hidden = fin;
     } catch (erreur) {
         console.error("Erreur API :", erreur);
+        message.textContent = "Erreur de chargement, réessaie.";
+    } finally {
+        if (idRecherche === derniereRecherche) {
+            boutonPlus.disabled = false;
+        }
     }
 }
-
-function afficherFilms(films) {
-    const filmsAvecAffiche = films.filter((film) => film.Poster !== "N/A");
-
-    if (filmsAvecAffiche.length === 0) {
-        message.textContent = "Aucun film trouvé...";
-        return;
-    }
-
-
-    filmsAvecAffiche.forEach((film) => {
-        const zone = document.createElement("div");
-        zone.className = "zone";
-        zone.dataset.film = film.Title;
-
-        zone.innerHTML = `
-            <img src="" alt="">
-            <h3 class="titre"></h3>`;
-        
-        resultats.appendChild(zone);
-
-        chargerFilm(zone);
-    });
-        
-};
-
-async function chargerFilm(zone) {
-    const titre = zone.dataset.film;
-    try {
-        const reponse = await fetch(
-            `https://www.omdbapi.com/?apikey=1c190a49&t=${encodeURIComponent(titre)}&plot=short`
-        );
-        const film = await reponse.json();
-        if (film.Response === "False" || film.Poster === "N/A") {
-            zone.remove()
-            return;
-        };
-
-        img = zone.querySelector("img");
-        img.onerror = () => zone.remove();
-        img.src = film.Poster;
-        img.alt = `Poster de ${film.Title}`;
-        zone.querySelector(".titre").textContent = film.Title;
-    } catch (erreur) {
-        console.error("Erreur API :", erreur);
-    }
-}
-
 
 // ecouteurs
 
 recherche.addEventListener("input", () => {
+    clearTimeout(minuteur);
     const terme = recherche.value.trim();
 
     if (terme.length < 3) {
+        derniereRecherche++; // annule les requêtes en cours
         resultats.innerHTML = "";
         message.textContent = "";
+        boutonPlus.hidden = true;
         return;
     }
-    
-    rechercherFilms(terme);
 
+    minuteur = setTimeout(() => nouvelleRecherche(terme), 400);
 });
 
-boutonPlus.addEventListener("click", )
+boutonPlus.addEventListener("click", chargerPage);

@@ -19,6 +19,15 @@ body {
     margin: 0;
     background-color: var(--blancCasse);
     color: var(--noirDoux);
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh; /* mobile : tient compte de la barre d'adresse */
+}
+
+main {
+    flex: 1;
 }
 
 .ligneHorizon {
@@ -26,22 +35,143 @@ body {
     width: 100%;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 /* header */
+
+@media (max-width: 479px) {
+    :root {
+        --taille-logo: 60px;
+    }
+
+}
+
+@media (min-width: 480px) and (max-width: 1023px) {
+    :root {
+        --taille-logo: 80px;
+    }
+
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --taille-logo: 100px;
+    }
+
+}
 
 header {
     display: flex;
-    justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
     background-color: var(--orangePrincipal);
-    color: var(--blanc);
-    padding: 2em;
+    color: var(--grisClair);
+    box-shadow: 0 4px 2px -2px gray;
+
+    position: sticky;
     top: 0;
     z-index: 100;
-    position: sticky;
-    box-shadow: 0 4px 8px var(--grisFonce);
+
 }
 
-header img {
-    width: 12em;
+.logo img {
+    width: var(--taille-logo);
+}
+
+.recherche {
+    display: flex;
+    gap: 0.75em;
+    margin-left: auto;
+}
+
+.recherche a {
+    text-decoration: none;
+    font-size: 1.5em;
+}
+
+header a {
+    color: var(--grisClair);
+    text-decoration: none;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
+
+/* footer */
+
+@media (max-width: 479px) {
+    footer {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contacts img {
+        width: 30px;
+    }
+}
+
+@media (min-width: 480px) and (max-width: 1023px) {
+    footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+    .contacts img {
+        width: 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    footer {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .contacts img {
+        width: 50px;
+    }
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    background-color: var(--orangePrincipal);
+    color: var(--grisClair);
+
+    margin-top: 2em;
+    padding: 2em 1em;
+    gap: 2em;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+footer ul li {
+    margin-top: 1em;
+}
+
+footer a {
+    color: var(--grisClair);
+}
+.contacts > ul > li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    margin-bottom: 0.5em;
 }
 
 /* Carrousel */
@@ -66,7 +196,7 @@ header img {
     max-width: 900px
 }
 
-.carrouselInter {
+#carrouselInter {
     display: flex;
     overflow: hidden;
     flex-wrap: nowrap;
@@ -141,7 +271,7 @@ header img {
     background-color: var(--grisFonce);
 }
 
-/* scroll recherche */
+/* recherche */
 
 #recherche {
     display: block;
@@ -151,11 +281,24 @@ header img {
     max-width: 500px;
 }
 
-#resultats {
+#message {
+    text-align: center;
+    color: var(--grisFonce);
+}
+
+#afficherPlusTendence, #resultats {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 1.5em;
     padding: 1.5em;
+}
+
+/* Affiches film */
+
+.boutonAccesFilm {
+    color: var(--noirDoux);
+    text-decoration: underline var(--noirDoux);
+    align-self: self-end;
 }
 
 .zone {
@@ -168,14 +311,9 @@ header img {
     object-fit: cover;
 }
 
-#message {
-    text-align: center;
-    color: var(--grisFonce);
-}
-
 #afficherPlus {
     display: block;
-    margin: 1em auto 3em;
+    margin: 1em auto 2em;
     padding: 0.7em 1.5em;
     background-color: var(--orangePrincipal);
     color: var(--blanc);
@@ -197,10 +335,124 @@ header img {
     display: none !important;
 }
 
-#afficherPlusTendence {
+/* page film */
+
+#fiche {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 1.5em;
-    padding: 1.5em;
+    gap: 2px;
+    background-color: var(--noirDoux);
+    border: 2px solid var(--noirDoux);
+    border-radius: 8px;
+    overflow: hidden;
 }
 
+#fiche > * {
+    margin: 0;
+    padding: 1em;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    background-color: var(--blanc);
+}
+
+#filmAffiche {
+    grid-area: affiche; 
+    display: block;
+    width: 100%;
+}
+
+#filmTitre {
+    grid-area: titre;
+}
+
+#filmSynopsis {
+    grid-area: synopsis;
+}
+
+#filmGenres {
+    grid-area: genres;
+}
+
+#filmNote {
+    grid-area: note;
+}
+
+#filmActeurs {
+    grid-area: acteurs;
+}
+
+.etiquette {
+    display: inline-block;
+    margin: 0 0.4em 0.4em 0;
+    padding: 0.3em 0.8em;
+    background-color: var(--orangeTresClair);
+    border: 1px solid var(--orangeClair);
+    border-radius: 999px;
+}
+
+@media (max-width: 479px) {
+    #fiche {
+        margin: 1em;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "titre    titre"
+            "affiche  affiche"
+            "genres   note"
+            "synopsis synopsis"
+            "acteurs  acteurs";
+    }
+
+    #filmTitre {
+        font-size: 1.5em;
+    }
+
+    #filmAffiche {
+        height: 400px;
+        object-fit: contain;
+    }
+}
+
+
+@media (min-width: 480px) and (max-width: 1023px) {
+    #fiche {
+        margin: 1.5em;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "affiche affiche titre    titre"
+            "affiche affiche synopsis synopsis"
+            "genres  note    acteurs  acteurs";
+    }
+
+    #filmTitre {
+        font-size: 1.8em;
+    }
+
+    #filmAffiche {
+        padding: 0;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+    }
+}
+
+@media (min-width: 1024px) {
+    #fiche {
+        max-width: 900px;
+        margin: 2em auto;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "affiche affiche titre    titre"
+            "affiche affiche synopsis synopsis"
+            "genres  note    acteurs  acteurs";
+    }
+
+    #filmTitre {
+        font-size: 2.2em;
+    }
+
+    #filmAffiche {
+        padding: 0;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+    }
+}

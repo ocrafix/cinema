@@ -1,72 +1,12 @@
-/* Carrousel */
-
-(function () {
-    const slideDuree = 5000;
-    const precedent = document.getElementById("carrouselPrecedent");
-    const suivant = document.getElementById("carrouselSuivant");
-    const slides = document.querySelectorAll(".carrouselSlide");
-    let points;
-    let intervalle;
-    let slideActuelle = 0;
-    
-    function slideVers(index) {
-        const total = slides.length;
-        slideActuelle = (index + total) % total;
-        slides.forEach(element => 
-            element.style.transform = `translateX(-${slideActuelle * 100}%)`
-        );
-        points.forEach((element, key) =>
-            element.className = `point ${key === slideActuelle? "actif": "inactif"}`
-        );
-    }
-    function afficherSlide() {
-        slideVers(slideActuelle + 1);
-    }
-    for (let i = 0; i < slides.length; i++) {
-        let pointClass = i == slideActuelle ? "actif" : "inactif";
-        let point = `<span data-slidId="${i}" class="point ${pointClass}"></span>`;
-        document.querySelector(".carrouselPoints").innerHTML += point;
-    }
-    points = document.querySelectorAll(".point");
-    points.forEach((element, key) =>
-        element.addEventListener("click", () => slideVers(key)) 
-    );
-    precedent.addEventListener("click", () => slideVers(slideActuelle - 1))
-    suivant.addEventListener("click", () => slideVers(slideActuelle + 1))
-    intervalle = setInterval(afficherSlide, slideDuree);
-    slides.forEach(element => {
-        let debutX;
-        let finX;
-        element.addEventListener("mouseenter", () => {
-            clearInterval(intervalle);
-        }, false)
-        element.addEventListener("mouseleave", () => {
-            intervalle = setInterval(afficherSlide, slideDuree);
-        }, false);
-        element.addEventListener("touchstart", (event) => {
-            debutX = event.touches[0].clientX;
-        });
-        element.addEventListener("touchend", (event) => {
-            finX = event.changedTouches[0].clientX;
-            if (debutX > finX) {
-                slideVers(slideActuelle + 1);
-            } else if (debutX < finX) {
-                slideVers(slideActuelle - 1);
-            }
-        });        
-    })
-}) ()
-
-
+// recuperation elements
 
 const boutonPlus = document.getElementById("afficherPlus");
 const zoneTendence = document.getElementById("afficherPlusTendence");
+let zoneRemplissageCarrousel = document.getElementById("carrouselInter");
+let idFilmscharges = 0;
 
+// variables
 
-
-
-
-document.querySelectorAll(".carrouselSlide").forEach(chargerFilm);
 const listeFilms = [
     [
         "The Shawshank Redemption",
@@ -107,22 +47,101 @@ const listeFilms = [
     ]
 ];
 
-let idFilmscharges = 0;
+const listeFilmAffiche = [
+    "Harry Potter and the Goblet of Fire",
+    "Star Wars: Episode IV - A New Hope",
+    "Miss Peregrine's Home for Peculiar Children",
+    "Taxi 2",
+    "Kaamelott: First Installment",
+];
 
+
+
+// Carrousel
+
+listeFilmAffiche.forEach((titre) => {
+    const div = document.createElement("div");
+    div.className = "carrouselSlide";
+    remplirCarte(div,titre,true);
+    zoneRemplissageCarrousel.appendChild(div)
+});
+
+(function () {
+    const slideDuree = 5000;
+    const precedent = document.getElementById("carrouselPrecedent");
+    const suivant = document.getElementById("carrouselSuivant");
+    const slides = document.querySelectorAll(".carrouselSlide");
+    let points;
+    let intervalle;
+    let slideActuelle = 0;
+    
+    function slideVers(index) {
+        const total = slides.length;
+        slideActuelle = (index + total) % total;
+        slides.forEach(element => 
+            element.style.transform = `translateX(-${slideActuelle * 100}%)`
+        );
+        points.forEach((element, key) =>
+            element.className = `point ${key === slideActuelle? "actif": "inactif"}`
+        );
+    }
+    function afficherSlide() {
+        slideVers(slideActuelle + 1);
+    }
+    for (let i = 0; i < slides.length; i++) {
+        let pointClass = i == slideActuelle ? "actif" : "inactif";
+        let point = `<span data-slidId="${i}" class="point ${pointClass}"></span>`;
+        document.querySelector(".carrouselPoints").innerHTML += point;
+    }
+    points = document.querySelectorAll(".point");
+    points.forEach((element, key) =>
+        element.addEventListener("click", () => slideVers(key)) 
+    );
+    intervalle = setInterval(afficherSlide, slideDuree);
+    precedent.addEventListener("click", () => {
+        slideVers(slideActuelle - 1);
+        clearInterval(intervalle);
+        intervalle = setInterval(afficherSlide, slideDuree);
+    });
+    suivant.addEventListener("click", () => {
+        slideVers(slideActuelle + 1);
+        clearInterval(intervalle);
+        intervalle = setInterval(afficherSlide, slideDuree);
+    });
+    slides.forEach(element => {
+        let debutX;
+        let finX;
+        element.addEventListener("mouseenter", () => {
+            clearInterval(intervalle);
+        }, false)
+        element.addEventListener("mouseleave", () => {
+            intervalle = setInterval(afficherSlide, slideDuree);
+        }, false);
+        element.addEventListener("touchstart", (event) => {
+            debutX = event.touches[0].clientX;
+        });
+        element.addEventListener("touchend", (event) => {
+            finX = event.changedTouches[0].clientX;
+            if (debutX > finX) {
+                slideVers(slideActuelle + 1);
+            } else if (debutX < finX) {
+                slideVers(slideActuelle - 1);
+            }
+        });        
+    })
+}) ();
+
+// plus de films
 
 boutonPlus.addEventListener("click", () => {
     const liste = listeFilms[idFilmscharges];
     idFilmscharges++;
 
     liste.forEach((titre) => {
-        const carte = document.createElement("div");
-        carte.className = "zone";
-        carte.dataset.film = titre;
-        carte.innerHTML = `
-            <img src="" alt="">
-            <h4 class="titre"></h4>`;
-        zoneTendence.appendChild(carte);
-        chargerFilm(carte)
+        const zone = document.createElement("div");
+        zone.className = "zone";
+        remplirCarte(zone, titre);
+        zoneTendence.appendChild(zone);
     });
 
     if (idFilmscharges >= listeFilms.length) {

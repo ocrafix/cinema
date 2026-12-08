@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="style.css" />
     <script src="scriptGen.js" defer></script>
     <script src="scriptIndex.js" defer></script>
@@ -9,43 +10,22 @@
 </head>
 <body>
     <header>
-        <img id="headImg" src="./images/logo.png" alt="logoCinema">
-        <a href="search.html">Recherche</a>
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Logo du cinéma">
+        </a>
+
+        <div class="recherche">
+            <a href="search.html" aria-label="rechercher film">🔎</a>
+        </div>
     </header>
     <main>
         <h1 id="sousTitre">A l'affiche :</h1>
         <div class="carrouselContainer">
             <div class="carrousel">
-                <div class="carrouselInter">
-                    <div class="carrouselSlide" data-film="Harry Potter and the Goblet of Fire">
-                        <img src="" alt="Poster film">
-                        <h4 class="titre"></h4>
-                        <p class="description"></p>
-                    </div>
-                    <div class="carrouselSlide" data-film="Star Wars: Episode IV - A New Hope">
-                        <img src="" alt="Poster film">
-                        <h4 class="titre"></h4>
-                        <p class="description"></p>
-                    </div>
-                    <div class="carrouselSlide" data-film="Miss Peregrine's Home for Peculiar Children">
-                        <img src="" alt="Poster film">
-                        <h4 class="titre"></h4>
-                        <p class="description"></p>
-                    </div>
-                    <div class="carrouselSlide" data-film="Taxi 2">
-                        <img src="" alt="Poster film">
-                        <h4 class="titre"></h4>
-                        <p class="description"></p>
-                    </div>
-                    <div class="carrouselSlide" data-film="Kaamelott">
-                        <img src="" alt="Poster film">
-                        <h4 class="titre"></h4>
-                        <p class="description"></p>
-                    </div>
-                </div>
+                <div id="carrouselInter"></div>
                 <div class="carrouselFleches">
-                    <button id="carrouselPrecedent"><</button>
-                    <button id="carrouselSuivant">></button>
+                    <button id="carrouselPrecedent" aria-label="Film precedent">&lt</button>
+                    <button id="carrouselSuivant" aria-label="Film suivant">&gt</button>
                 </div>
                 <div class="carrouselPoints"></div>
             </div>
@@ -55,7 +35,48 @@
         <button id="afficherPlus">Afficher plus de films</button>
     </main>
     <footer>
-        
+
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo du cinéma">
+        </div>
+
+        <div>
+            <h4>Rubriques</h4>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="search.html">Barre de recherche</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Crédits</h4>
+            <ul>
+                <li>Création graphique et webdesign : Aurélien Hontang</li>
+                <li>Développement technique : Aurélien Hontang</li>
+                <li>Hébergement : SUPINFO, Tours</li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Informations légales</h4>
+            <ul>
+                <li>Charte légale</li>
+                <li>Vision légale</li>
+                <li>Points légaux</li>
+            </ul>
+        </div>
+
+        <div class="contacts">
+            <ul>
+                <li><img src="images/logo-instagram.webp" alt="logo instagram">
+                    <a href="404.html"><h4>Notre instagram</h4></a></li>
+                <li><img src="images/logo-youtube.png" alt="logo youtube">
+                    <a href="404.html"><h4>Notre youtube</h4></a></li>
+                <li><img src="images/logo_facebook.webp" alt="logo facebook">
+                    <a href="404.html"><h4>Notre facebook</h4></a></li>
+            </ul>
+        </div>
+
     </footer>
 </body>
 </html>

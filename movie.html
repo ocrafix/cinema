@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="style.css" />
     <script src="scriptGen.js" defer></script>
     <script src="scriptMovie.js" defer></script>
@@ -9,13 +10,67 @@
 </head>
 <body>
     <header>
-        <img id="headImg" src="./images/logo.png" alt="logoCinema">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Logo du cinéma">
+        </a>
+
+        <div class="recherche">
+            <a href="search.html" aria-label="rechercher film">🔎</a>
+        </div>
     </header>
     <main>
-
+        <article id="fiche">
+            <img id="filmAffiche" src="" alt="">
+            <h1 id="filmTitre">Chargement...</h1>
+            <p id="filmSynopsis"></p>
+            <div id="filmGenres"></div>
+            <p id="filmNote"></p>
+            <div id="filmActeurs"></div>
+        </article>
     </main>
     <footer>
-        
+
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo du cinéma">
+        </div>
+
+        <div>
+            <h4>Rubriques</h4>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="search.html">Barre de recherche</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Crédits</h4>
+            <ul>
+                <li>Création graphique et webdesign : Aurélien Hontang</li>
+                <li>Développement technique : Aurélien Hontang</li>
+                <li>Hébergement : SUPINFO, Tours</li>
+            </ul>
+        </div>
+
+        <div>
+            <h4>Informations légales</h4>
+            <ul>
+                <li>Charte légale</li>
+                <li>Vision légale</li>
+                <li>Points légaux</li>
+            </ul>
+        </div>
+
+        <div class="contacts">
+            <ul>
+                <li><img src="images/logo-instagram.webp" alt="logo instagram">
+                    <a href="404.html"><h4>Notre instagram</h4></a></li>
+                <li><img src="images/logo-youtube.png" alt="logo youtube">
+                    <a href="404.html"><h4>Notre youtube</h4></a></li>
+                <li><img src="images/logo_facebook.webp" alt="logo facebook">
+                    <a href="404.html"><h4>Notre facebook</h4></a></li>
+            </ul>
+        </div>
+
     </footer>
 </body>
 </html>
