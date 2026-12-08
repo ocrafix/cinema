@@ -4,15 +4,19 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="style.css" />
     <script src="scriptGen.js" defer></script>
-    <script src="scriptIndex.js" defer></script>
+    <script src="scriptSearch.js" defer></script>
     <title>Barre de recherche - Cinéma</title>
 </head>
 <body>
     <header>
-        <img id="headImg" src="./images/logo" alt="logoCinema">
+        <img id="headImg" src="./images/logo.png" alt="logoCinema">
+        <a href="index.html">Accueil</a>
     </header>
     <main>
-
+        <input type="text" id="recherche" placeholder="Rechercher...">
+        <p id="message"></p>
+        <div id="resultats"></div>
+        <button id="afficherPlus" hidden>Afficher plus</button>
     </main>
     <footer>
         

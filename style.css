@@ -26,6 +26,24 @@ body {
     width: 100%;
 }
 
+/* header */
+
+header {
+    display: flex;
+    justify-content: center;
+    background-color: var(--orangePrincipal);
+    color: var(--blanc);
+    padding: 2em;
+    top: 0;
+    z-index: 100;
+    position: sticky;
+    box-shadow: 0 4px 8px var(--grisFonce);
+}
+
+header img {
+    width: 12em;
+}
+
 /* Carrousel */
 
 #sousTitre {
@@ -122,3 +140,67 @@ body {
 .carrouselPoints .inactif {
     background-color: var(--grisFonce);
 }
+
+/* scroll recherche */
+
+#recherche {
+    display: block;
+    margin: 1.5em auto;
+    padding: 0.7em 1em;
+    width: 90%;
+    max-width: 500px;
+}
+
+#resultats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.5em;
+    padding: 1.5em;
+}
+
+.zone {
+    text-align: center;
+}
+
+.zone img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+#message {
+    text-align: center;
+    color: var(--grisFonce);
+}
+
+#afficherPlus {
+    display: block;
+    margin: 1em auto 3em;
+    padding: 0.7em 1.5em;
+    background-color: var(--orangePrincipal);
+    color: var(--blanc);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#afficherPlus:hover {
+    background-color: var(--orangeFonce);
+}
+
+#afficherPlus:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#afficherPlusTendence {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.5em;
+    padding: 1.5em;
+}
+
