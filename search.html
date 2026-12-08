@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css" />
-    <script src="scriptGen.js" defer></script>
-    <script src="scriptSearch.js" defer></script>
+    <link rel="stylesheet" href="./css/styleGen.css"/>
+    <link rel="stylesheet" href="./css/styleSearch.css"/>
+    <script type="module" src="./js/scriptSearch.js"></script>
     <title>Barre de recherche - Cinéma</title>
 </head>
 <body>
@@ -19,8 +19,9 @@
         </div>
     </header>
     <main>
+        <label for="recherche" class="cacheVisuel">Rechercher un film</label>
         <input type="text" id="recherche" placeholder="Rechercher...">
-        <p id="message"></p>
+        <p id="message" aria-live="polite"></p>
         <div id="resultats"></div>
         <button id="afficherPlus" hidden>Afficher plus</button>
     </main>

@@ -1,0 +1,96 @@
+/* Carrousel */
+
+#sousTitre {
+    padding-left: 1.5em;
+    padding-top: 1em;
+    color: var(--noirDoux);
+    text-decoration: underline var(--noirDoux);
+}
+
+.carrouselContainer {
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    padding: 30px 0;
+}
+
+.carrousel {
+    position: relative;
+    width: 90%;
+    max-width: 900px
+}
+
+#carrouselInter {
+    display: flex;
+    overflow: hidden;
+    flex-wrap: nowrap;
+}
+
+.carrouselSlide {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: .5s ease-in-out;
+}
+
+.carrouselSlide img {
+    width: 320px;
+    max-width: 80%;
+    height: auto;
+    object-fit: cover;
+}
+
+.carrouselSlide .description {
+    width: 80%;
+    max-width: 700px;
+}
+
+.carrouselFleches {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    top: 40%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.carrouselFleches button {
+    border-radius: 50%;
+    pointer-events: auto;
+    padding: 10px 15px;
+    background-color: var(--orangePrincipal);
+    color: var(--blanc);
+    border: none;
+    cursor: pointer;
+}
+
+.carrouselFleches button:hover {
+    background-color: var(--orangeFonce);
+    color: var(--blanc);
+}
+
+.carrouselPoints {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px
+}
+
+.carrouselPoints .point {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.carrouselPoints .actif {
+    background-color: var(--noirDoux);
+}
+
+.carrouselPoints .inactif {
+    background-color: var(--grisFonce);
+}

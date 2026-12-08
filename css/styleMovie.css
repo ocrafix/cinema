@@ -1,0 +1,121 @@
+/* page film */
+
+#fiche {
+    display: grid;
+    gap: 2px;
+    background-color: var(--noirDoux);
+    border: 2px solid var(--noirDoux);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#fiche > * {
+    margin: 0;
+    padding: 1em;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    background-color: var(--blanc);
+}
+
+#filmAffiche {
+    grid-area: affiche; 
+    display: block;
+    width: 100%;
+}
+
+#filmTitre {
+    grid-area: titre;
+}
+
+#filmSynopsis {
+    grid-area: synopsis;
+}
+
+#filmGenres {
+    grid-area: genres;
+}
+
+#filmNote {
+    grid-area: note;
+}
+
+#filmActeurs {
+    grid-area: acteurs;
+}
+
+.etiquette {
+    display: inline-block;
+    margin: 0 0.4em 0.4em 0;
+    padding: 0.3em 0.8em;
+    background-color: var(--orangeTresClair);
+    border: 1px solid var(--orangeClair);
+    border-radius: 999px;
+}
+
+@media (max-width: 479px) {
+    #fiche {
+        margin: 1em;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "titre    titre"
+            "affiche  affiche"
+            "genres   note"
+            "synopsis synopsis"
+            "acteurs  acteurs";
+    }
+
+    #filmTitre {
+        font-size: 1.5em;
+    }
+
+    #filmAffiche {
+        height: 400px;
+        object-fit: contain;
+    }
+}
+
+
+@media (min-width: 480px) and (max-width: 1023px) {
+    #fiche {
+        margin: 1.5em;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "affiche affiche titre    titre"
+            "affiche affiche synopsis synopsis"
+            "genres  note    acteurs  acteurs";
+    }
+
+    #filmTitre {
+        font-size: 1.8em;
+    }
+
+    #filmAffiche {
+        padding: 0;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+    }
+}
+
+@media (min-width: 1024px) {
+    #fiche {
+        max-width: 900px;
+        margin: 2em auto;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "affiche affiche titre    titre"
+            "affiche affiche synopsis synopsis"
+            "genres  note    acteurs  acteurs";
+    }
+
+    #filmTitre {
+        font-size: 2.2em;
+    }
+
+    #filmAffiche {
+        padding: 0;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+    }
+}

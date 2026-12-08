@@ -1,0 +1,21 @@
+/* recherche */
+
+#recherche {
+    display: block;
+    margin: 1.5em auto;
+    padding: 0.7em 1em;
+    width: 90%;
+    max-width: 500px;
+}
+
+#message {
+    text-align: center;
+    color: var(--grisFonce);
+}
+
+#afficherPlusTendence, #resultats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.5em;
+    padding: 1.5em;
+}
