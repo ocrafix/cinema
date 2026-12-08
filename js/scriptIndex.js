@@ -1,7 +1,7 @@
 // imports
 
-import {Film} from ./scriptGen.js;
-import {remplirCarte} from ./scriptGen.js;
+import {Film} from "./scriptGen.js";
+import {remplirCarte} from "./scriptGen.js";
 
 // recuperation elements
 
