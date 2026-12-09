@@ -3,8 +3,8 @@
 #sousTitre {
     padding-left: 1.5em;
     padding-top: 1em;
-    color: var(--noirDoux);
-    text-decoration: underline var(--noirDoux);
+    color: var(--texte);
+    text-decoration: underline var(--texte);
 }
 
 .carrouselContainer {
@@ -62,15 +62,15 @@
     border-radius: 50%;
     pointer-events: auto;
     padding: 10px 15px;
-    background-color: var(--orangePrincipal);
-    color: var(--blanc);
+    background-color: var(--principal);
+    color: var(--texteSurprincipal);
     border: none;
     cursor: pointer;
 }
 
 .carrouselFleches button:hover {
-    background-color: var(--orangeFonce);
-    color: var(--blanc);
+    background-color: var(--principalFonce);
+    color: var(--texteSurprincipal);
 }
 
 .carrouselPoints {
@@ -88,9 +88,9 @@
 }
 
 .carrouselPoints .actif {
-    background-color: var(--noirDoux);
+    background-color: var(--texte);
 }
 
 .carrouselPoints .inactif {
-    background-color: var(--grisFonce);
+    background-color: var(--texteSecondaire);
 }

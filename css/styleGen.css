@@ -1,29 +1,29 @@
 /* Général */
 
 :root {
-    --orangePrincipal: #f97316;
-    --orangeFonce: #c2410c;
-    --orangeClair: #fdba74;
-    --orangeTresClair: #ffedd5;
-    --blanc: #ffffff;
-    --blancCasse: #fff7ed;
-    --grisClair: #e7e5e4;
-    --grisFonce: #78716c;
-    --noirDoux: #292524;
-    --brun: #713f12;
+    --principal: #1e3a8a;
+    --principalFonce: #172554;
+    --principalClair: #93c5fd;
+    --principalTresClair: #dbeafe;
+    --texteSurPrincipal: #fde68a;
+    --fond: #f8fafc;
+    --surface: #ffffff;
+    --texte: #0f172a;
+    --texteSecondaire: #475569;
+    --ombre: rgba(0, 0, 0, 0.3);
 }
 
 
 body {
     padding: 0;
     margin: 0;
-    background-color: var(--blancCasse);
-    color: var(--noirDoux);
+    background-color: var(--fond);
+    color: var(--texte);
 
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    min-height: 100dvh; /* mobile : tient compte de la barre d'adresse */
+    min-height: 100dvh;
 }
 
 main {
@@ -31,7 +31,7 @@ main {
 }
 
 .ligneHorizon {
-    border: 0.2em solid var(--noirDoux);
+    border: 0.2em solid var(--texte);
     width: 100%;
 }
 
@@ -80,9 +80,9 @@ header {
     flex-direction: row;
     align-items: center;
     width: 100%;
-    background-color: var(--orangePrincipal);
-    color: var(--grisClair);
-    box-shadow: 0 4px 2px -2px gray;
+    background-color: var(--principal);
+    color: var(--texteSurPrincipal);
+    box-shadow: 0 4px 2px -2px var(--ombre);
 
     position: sticky;
     top: 0;
@@ -106,7 +106,7 @@ header {
 }
 
 header a {
-    color: var(--grisClair);
+    color: var(--texteSurPrincipal);
     text-decoration: none;
 }
 
@@ -157,8 +157,8 @@ footer {
     align-items: center;
     width: 100%;
 
-    background-color: var(--orangePrincipal);
-    color: var(--grisClair);
+    background-color: var(--principal);
+    color: var(--texteSurPrincipal);
 
     margin-top: 2em;
     padding: 2em 1em;
@@ -176,7 +176,7 @@ footer ul li {
 }
 
 footer a {
-    color: var(--grisClair);
+    color: var(--texteSurPrincipal);
 }
 .contacts > ul > li {
     display: flex;
@@ -190,8 +190,8 @@ footer a {
 /* Affiches film */
 
 .boutonAccesFilm {
-    color: var(--noirDoux);
-    text-decoration: underline var(--noirDoux);
+    color: var(--texte);
+    text-decoration: underline var(--texte);
     align-self: self-end;
 }
 
@@ -209,15 +209,15 @@ footer a {
     display: block;
     margin: 1em auto 2em;
     padding: 0.7em 1.5em;
-    background-color: var(--orangePrincipal);
-    color: var(--blanc);
+    background-color: var(--principal);
+    color: var(--texteSurPrincipal);
     border: none;
     border-radius: 6px;
     cursor: pointer;
 }
 
 #afficherPlus:hover {
-    background-color: var(--orangeFonce);
+    background-color: var(--principalFonce);
 }
 
 #afficherPlus:disabled {

@@ -3,8 +3,8 @@
 #fiche {
     display: grid;
     gap: 2px;
-    background-color: var(--noirDoux);
-    border: 2px solid var(--noirDoux);
+    background-color: var(--principalClair);
+    border: 2px solid var(--principalClair);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -14,7 +14,7 @@
     padding: 1em;
     min-width: 0;
     overflow-wrap: anywhere;
-    background-color: var(--blanc);
+    background-color: var(--surface);
 }
 
 #filmAffiche {
@@ -47,8 +47,8 @@
     display: inline-block;
     margin: 0 0.4em 0.4em 0;
     padding: 0.3em 0.8em;
-    background-color: var(--orangeTresClair);
-    border: 1px solid var(--orangeClair);
+    background-color: var(--principalTresClair);
+    border: 1px solid var(--principalClair);
     border-radius: 999px;
 }
 
