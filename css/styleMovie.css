@@ -1,14 +1,5 @@
 /* page film */
 
-#fiche {
-    display: grid;
-    gap: 2px;
-    background-color: var(--principalClair);
-    border: 2px solid var(--principalClair);
-    border-radius: 8px;
-    overflow: hidden;
-}
-
 #fiche > * {
     margin: 0;
     padding: 1em;
@@ -21,10 +12,13 @@
     grid-area: affiche; 
     display: block;
     width: 100%;
+    height: 400px;
+    object-fit: contain;
 }
 
 #filmTitre {
     grid-area: titre;
+    font-size: 1.5em;
 }
 
 #filmSynopsis {
@@ -43,6 +37,23 @@
     grid-area: acteurs;
 }
 
+#fiche {
+    display: grid;
+    gap: 2px;
+    background-color: var(--principalClair);
+    border: 2px solid var(--principalClair);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 1em;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "titre    titre"
+        "affiche  affiche"
+        "genres   note"
+        "synopsis synopsis"
+        "acteurs  acteurs";
+}
+
 .etiquette {
     display: inline-block;
     margin: 0 0.4em 0.4em 0;
@@ -51,29 +62,6 @@
     border: 1px solid var(--principalClair);
     border-radius: 999px;
 }
-
-@media (max-width: 479px) {
-    #fiche {
-        margin: 1em;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-areas:
-            "titre    titre"
-            "affiche  affiche"
-            "genres   note"
-            "synopsis synopsis"
-            "acteurs  acteurs";
-    }
-
-    #filmTitre {
-        font-size: 1.5em;
-    }
-
-    #filmAffiche {
-        height: 400px;
-        object-fit: contain;
-    }
-}
-
 
 @media (min-width: 480px) and (max-width: 1023px) {
     #fiche {

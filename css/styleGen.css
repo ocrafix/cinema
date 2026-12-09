@@ -51,14 +51,15 @@ main {
     border: 0;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 
 /* header */
 
-@media (max-width: 479px) {
-    :root {
-        --taille-logo: 60px;
-    }
-
+:root {
+    --taille-logo: 60px;
 }
 
 @media (min-width: 480px) and (max-width: 1023px) {
@@ -116,44 +117,10 @@ header a:hover {
 
 /* footer */
 
-@media (max-width: 479px) {
-    footer {
-        display: flex;
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .contacts img {
-        width: 30px;
-    }
-}
-
-@media (min-width: 480px) and (max-width: 1023px) {
-    footer {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-around;
-    }
-
-    .contacts img {
-        width: 40px;
-    }
-}
-
-@media (min-width: 1024px) {
-    footer {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-    }
-
-    .contacts img {
-        width: 50px;
-    }
-}
-
 footer {
     display: flex;
+    flex-direction: column;
+    text-align: center;
     align-items: center;
     width: 100%;
 
@@ -178,6 +145,7 @@ footer ul li {
 footer a {
     color: var(--texteSurPrincipal);
 }
+
 .contacts > ul > li {
     display: flex;
     flex-direction: row;
@@ -185,6 +153,42 @@ footer a {
     justify-content: center;
     gap: 0.5em;
     margin-bottom: 0.5em;
+}
+
+.contacts img {
+    width: 30px;
+}
+
+@media (min-width: 480px) and (max-width: 1023px) {
+    footer {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+    .contacts img {
+        width: 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .contacts img {
+        width: 50px;
+    }
+}
+
+/* Titre */
+
+.titrePage {
+    padding-left: 1.5em;
+    padding-top: 1em;
+    color: var(--texte);
+    text-decoration: underline var(--texte);
 }
 
 /* Affiches film */
@@ -204,6 +208,8 @@ footer a {
     aspect-ratio: 2 / 3;
     object-fit: cover;
 }
+
+/* Boutons afficher plus */
 
 #afficherPlus {
     display: block;
@@ -225,11 +231,7 @@ footer a {
     cursor: wait;
 }
 
-[hidden] {
-    display: none !important;
-}
-
-#afficherPlusTendence, #resultats {
+.grilleFilms {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 1.5em;

@@ -1,12 +1,5 @@
 /* Carrousel */
 
-#sousTitre {
-    padding-left: 1.5em;
-    padding-top: 1em;
-    color: var(--texte);
-    text-decoration: underline var(--texte);
-}
-
 .carrouselContainer {
     overflow: hidden;
     display: flex;
@@ -49,7 +42,7 @@
 
 .carrouselFleches {
     position: absolute;
-    z-index: 5;
+    z-index: 10;
     left: 0;
     right: 0;
     top: 40%;
@@ -63,14 +56,14 @@
     pointer-events: auto;
     padding: 10px 15px;
     background-color: var(--principal);
-    color: var(--texteSurprincipal);
+    color: var(--texteSurPrincipal);
     border: none;
     cursor: pointer;
 }
 
 .carrouselFleches button:hover {
     background-color: var(--principalFonce);
-    color: var(--texteSurprincipal);
+    color: var(--texteSurPrincipal);
 }
 
 .carrouselPoints {

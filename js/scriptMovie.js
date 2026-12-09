@@ -1,7 +1,6 @@
 // imports
 
 import {Film} from "./scriptGen.js";
-import {remplirCarte} from "./scriptGen.js";
 
 // variables
 

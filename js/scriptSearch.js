@@ -1,12 +1,11 @@
 // imports
 
-import {Film} from "./scriptGen.js";
 import {remplirCarte} from "./scriptGen.js";
 
 // variables
 
 const recherche = document.querySelector("#recherche");
-const resultats = document.querySelector("#resultats");
+const resultats = document.querySelector(".grilleFilms");
 const message = document.querySelector("#message");
 const boutonPlus = document.querySelector("#afficherPlus");
 

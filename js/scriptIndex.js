@@ -1,14 +1,12 @@
 // imports
 
-import {Film} from "./scriptGen.js";
 import {remplirCarte} from "./scriptGen.js";
 
 // recuperation elements
 
 const boutonPlus = document.getElementById("afficherPlus");
-const zoneTendence = document.getElementById("afficherPlusTendence");
-let zoneRemplissageCarrousel = document.getElementById("carrouselInter");
-let idFilmscharges = 0;
+const zoneTendence = document.querySelector(".grilleFilms");
+const zoneRemplissageCarrousel = document.getElementById("carrouselInter");
 
 // variables
 
@@ -60,7 +58,7 @@ const listeFilmAffiche = [
     "Kaamelott: First Installment",
 ];
 
-
+let idFilmscharges = 0;
 
 // Carrousel
 
